@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Display users</title>
+    <style>
+      table,
+      th,
+      td {
+        border: 1px solid black;
+        border-collapse: collapse; /* Merges double borders into a single clean line */
+      }
+      th,
+      td {
+        padding: 8px; /* Adds breathing room inside each cell */
+        text-align: left;
+      }
+      .header{
+        display: flex;
+        align-items: center;
+        gap: 20px;
+     
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <h2>All Users</h2>
+      <form method="GET" action="/user/new">
+        <button>Add user</button>
+      </form>
+    </div>
+    
+    <br/>
+    <table>
+      <tr>
+        <th>Id</th>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Edit</th>
+        <th>Remove users</th>
+      </tr>
+      <tbody>
+        <% for(user of users){ %>
+        <tr>
+          <td><%= user.id %></td>
+          <td><%= user.username %></td>
+          <td><%= user.email %></td>
+          <td>
+           <form method="GET" action="/user/<%=user.id%>/edit">
+            <button>Edit username</button>
+          </form> 
+          </td>
+          <td>
+             <form method="POST" action="/user/<%= user.id %>?_method=DELETE">
+             <button style="background-color: red; color:aliceblue">Delete</button>
+             </form> 
+           </td>
+          
+        </tr>
+        <% } %>
+        
+      </tbody>
+    </table>
+  </body>
+</html>
