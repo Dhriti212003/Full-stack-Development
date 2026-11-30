@@ -14,10 +14,27 @@ app.get("/api", checkToken, (req, res) => {
   res.send("data");
 });
 
-app.use((err, req, res, next) => {
-  //   res.send(`${err.status} : ${err.message}`);
+app.get("/admin", (req, res) => {
+  throw new ExpressError(403, "Access is Forbidden");
+});
 
-  let { status, message } = err;
+const handleValidationError = (err) => {
+  console.log("This was a Validation Error. Please follow rules");
+  console.dir(err);
+  return err;
+};
+
+app.use((err, req, res, next) => {
+  console.log("err.name");
+  if (err.name === "ValidationError") {
+    err = handleValidationError(err);
+  }
+  next(err);
+});
+
+app.use((err, req, res, next) => {
+  // res.send(`${err.status} : ${err.message}`);
+  let { status = 500, message = "Some error occured" } = err;
   res.status(status).send(message);
 });
 
